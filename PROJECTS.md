@@ -31,6 +31,13 @@ Este documento es el índice de referencia para que una persona, agente de IA o 
 | 19 | Gestión y comunidades locales | `projects/MANUAL-19-comunidades-locales.md` | Investigación sobre modelos de administración y organización local. |
 | 20 | Observatorio de mercado | `projects/MANUAL-20-observatorio-mercado.md` | Observación de tendencias, necesidades y oportunidades. |
 | 21 | Cumbre Brava | `projects/MANUAL-21-cumbre-brava.md` | Videojuego independiente para PC y Android. |
+| 22 | Ánrrua | Repositorio independiente `fjcamp/anrrua` | Marketplace turístico para viajeros en casas rodantes y destinos anfitriones; actualmente con documentación de producto y requisitos, sin aplicación implementada verificada. |
+
+## Límite de producto Ánrrua
+
+Ánrrua es un producto de JoinHook, pero mantiene repositorio, fuente de verdad transaccional, datos de anfitriones/viajeros, pagos y ciclo de despliegue propios. JoinHook presta servicios de diagnóstico e implementación; JoinHook OS puede recibir métricas y eventos de control mediante interfaces autorizadas. No se deben mezclar las bases productivas ni tratar el sitio corporativo como motor de reservas.
+
+Documentación técnica y comercial de Ánrrua: https://github.com/fjcamp/anrrua
 
 ## Estándar tecnológico comparativo
 
@@ -61,6 +68,7 @@ projects/XX-nombre/
 ```
 
 ## Principios
+
 - GitHub es la fuente de verdad del código y documentación versionada.
 - Nunca guardar secretos, tokens, contraseñas o credenciales.
 - Separar desarrollo, staging y producción.
