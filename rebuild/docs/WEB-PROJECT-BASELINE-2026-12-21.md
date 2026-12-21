@@ -152,6 +152,8 @@ La dirección seleccionada para esta reconstrucción es editorial, profesional, 
 
 Los valores exactos, roles, reglas y estado de los tokens se especifican en `rebuild/docs/VISUAL-IDENTITY.md`.
 
+La dirección UX visual, la estructura de tarjetas con fotografía + título + párrafo breve, los criterios de imagen por página y las reglas de origen/licencia se desarrollan en [`rebuild/docs/UX-IMAGE-LED-DESIGN-STRATEGY-2026-12-21.md`](./UX-IMAGE-LED-DESIGN-STRATEGY-2026-12-21.md). Esta estrategia está diseñada y documentada; aún no está implementada ni validada visualmente.
+
 Esta especificación respalda la dirección visual del sitio institucional. No declara terminado un Brand Kit corporativo completo ni sustituye la aprobación de logotipo, versiones de marca, iconografía y aplicaciones que aún deban revisarse.
 
 ## 11. Recursos visuales de referencia
