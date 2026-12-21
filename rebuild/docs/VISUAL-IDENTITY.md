@@ -2,87 +2,102 @@
 
 **Fecha:** 2026-12-21  
 **Aplicación:** sitio institucional `joinhook.cl`  
-**Estado:** DIRECCIÓN VISUAL SELECCIONADA PARA LA RECONSTRUCCIÓN / APLICACIÓN GLOBAL INICIAL EN CSS / REVISIÓN DE COMPONENTES Y CONTRASTE PENDIENTE
+**Estado:** DIRECCIÓN VISUAL DEFINIDA POR EL USUARIO / PENDIENTE DE APLICACIÓN Y QA INTEGRAL
 
 ## 1. Intención visual
 
-Construir una experiencia profesional, editorial, contemporánea y cercana al territorio. Debe transmitir criterio, confianza, organización, hospitalidad y comprensión de proyectos turísticos. La tecnología debe sentirse útil y clara, no fría ni protagonista.
+La interfaz debe captar primero mediante lo visual y permitir profundizar después. Se inspira en principios de exploración de Airbnb —fotografía protagonista, navegación sencilla, tarjetas comparables, jerarquía clara y recorridos intuitivos— sin copiar su producto, ni convertir JoinHook en un marketplace o sistema de reservas.
 
-La identidad visual debe ayudar a entender el servicio y facilitar la decisión de contacto; no debe parecer una agencia de viajes, una plantilla genérica de hotel o una marca de aventura extrema.
+JoinHook debe sentirse profesional, territorial, contemporáneo, cercano y confiable. Evitar una web corporativa pesada, bloques extensos de texto, íconos turísticos genéricos y fotografías de stock sin contexto.
 
-## 2. Paleta de color
+## 2. Paleta cromática acordada para la interfaz web
 
-| Token | Rol | HEX | Uso recomendado |
+| Token | Nombre | HEX | Uso |
 |---|---|---|---|
-| Navy institucional | Color primario | `#172B4D` | Navegación, CTA principales, títulos destacados, estructura |
-| Azul pizarra | Secundario | `#49677E` | Texto secundario, apoyos, detalles e información |
-| Terracota | Acento | `#B66F4E` | Énfasis, pequeños indicadores, enlaces y detalles |
-| Cobre oscuro | Acento profundo | `#965137` | Variantes de acento que requieran mayor profundidad |
-| Marfil cálido | Fondo principal | `#F7F4EE` | Fondo general y superficies claras |
-| Piedra | Fondo secundario / bordes | `#E9E4DA` | Tarjetas, separadores y superficies de apoyo |
-| Carbón | Texto principal | `#242A31` | Texto de lectura y fondos oscuros |
-| Blanco | Neutro | `#FFFFFF` | Texto sobre fondos oscuros y superficies puntuales |
+| `--jh-navy` | Azul marino mate | `#19334A` | Navegación, títulos, estructura, texto sobre superficies claras |
+| `--jh-arrayan` | Naranja corteza de arrayán | `#B96843` | CTA principal, acentos pequeños y elementos que deben llamar la atención |
+| `--jh-forest` | Verde bosque mate | `#496653` | Detalles territoriales, estados secundarios, elementos de apoyo |
+| `--jh-sage` | Verde salvia forestal | `#91A88F` | Fondos suaves, superficies de tarjetas y bloques de contenido |
+| `--jh-calypso` | Calipso cielo | `#78B9C8` | Acentos luminosos, apoyos visuales y detalles |
+| `--jh-paper` | Marfil cálido | `#F5F2EA` | Fondo base principal |
+| `--jh-ink` | Carbón azulado | `#26343B` | Texto principal y contraste |
+| `--jh-bark-sand` | Arena corteza | `#D9C9B8` | Bordes, separadores y superficies secundarias |
 
-Evitar recuperar como base el verde bosque de las propuestas visuales anteriores. Esta paleta azul marino–pizarra–terracota/cobre es la referencia de la reconstrucción web.
+### Comportamiento del color
+
+- Marfil cálido y blanco pueden dominar las superficies; no llenar toda la página con fondos de color.
+- Azul marino define estructura y jerarquía.
+- Verde bosque y verde salvia deben coexistir: el primero es profundo; el segundo aporta luz y amplitud.
+- Naranja arrayán se reserva para acciones primarias y acentos puntuales, no para grandes superficies continuas.
+- Calipso se utiliza con moderación para dar aire y contraste.
+- Texto sobre verde salvia o calipso: preferir azul marino o carbón; comprobar contraste real antes de publicar.
+
+### Sombras
+
+Sombra ordinaria: azul marino de baja opacidad, por ejemplo `rgba(25, 51, 74, 0.12)`.  
+Halo excepcional: naranja arrayán muy tenue, por ejemplo `rgba(185, 104, 67, 0.14)`.  
+No utilizar sombras naranjas intensas ni glow decorativo constante.
 
 ## 3. Tipografía
 
-- **Lora:** titulares, títulos editoriales y frases de énfasis. Usar pesos legibles; no convertir párrafos completos en serif.
-- **Inter:** párrafos, navegación, formularios, botones, etiquetas, controles y microcopy.
+- **Lora:** titulares, títulos editoriales y frases de énfasis.
+- **Inter:** párrafos, navegación, botones, formularios, etiquetas, controles y microcopy.
 
-No introducir una tercera familia tipográfica sin una razón visual y una revisión de consistencia. Mantener jerarquías claras, ancho de lectura cómodo y tamaños adaptables.
+Mantener jerarquía clara, párrafos breves y ancho de lectura cómodo. No introducir una tercera familia sin justificarla.
 
-## 4. Variables CSS
+## 4. Principios de interfaz
 
-La hoja global `rebuild/apps/web/src/styles.css` mantiene los siguientes roles:
+1. **Primero captar, después explicar.** Hero visual fuerte, un mensaje central y CTA claro.
+2. **Fotografía con propósito.** Cada imagen debe tener título o contexto y un párrafo corto que explique qué está mostrando o qué necesidad representa.
+3. **Exploración por tarjetas.** Recuadros consistentes, bordes suaves, botones reconocibles, imágenes de proporción coherente y textos breves.
+4. **Continuidad de componentes.** Mantener el mismo lenguaje de botones, recuadros, radios, bordes, sombras y estados en todas las secciones.
+5. **Profundidad progresiva.** La Home orienta y distribuye; cada página interior amplía alcance, metodología, condiciones y detalles.
+6. **Sin señales falsas.** No añadir valoraciones, testimonios, casos, clientes, cifras, alianzas ni resultados no demostrados y autorizados.
 
-| Variable | Valor |
-|---|---|
-| `--jh-paper` | `#F7F4EE` |
-| `--jh-paper-soft` | `#E9E4DA` |
-| `--jh-ink` | `#242A31` |
-| `--jh-primary` | `#172B4D` |
-| `--jh-primary-dark` | `#242A31` |
-| `--jh-accent` | `#B66F4E` |
-| `--jh-accent-dark` | `#965137` |
-| `--jh-accent-soft` | `#E9E4DA` |
-| `--jh-muted` | `#49677E` |
-| `--jh-line` | `#E9E4DA` |
-| `--jh-line-strong` | `#49677E` |
-| `--jh-body` | `Inter` |
-| `--jh-display` | `Lora` |
+## 5. Carruseles y secciones con imágenes
 
-Los componentes deben consumir tokens compartidos siempre que sea posible. Evitar valores hex sueltos y tonos de otras paletas sin justificación documentada.
+La sección visual identificada en la maqueta Canva como **“Encuentra tu camino para avanzar”** queda definida como un carrusel horizontal de tarjetas visuales cuando el contenido que se presente sea comparable y tenga más elementos que el ancho visible.
 
-## 5. Composición e interfaz
+Comportamiento esperado:
+- Deslizamiento horizontal izquierda/derecha.
+- En escritorio: controles de anterior/siguiente y posibilidad de arrastrar cuando sea compatible; mostrar parte de la siguiente tarjeta para sugerir continuidad.
+- En móvil: desplazamiento táctil natural.
+- Accesibilidad por teclado y foco visible.
+- No activar reproducción automática.
+- No esconder información crítica exclusivamente dentro de un carrusel.
+- Respetar `prefers-reduced-motion`.
 
-- Home relativamente breve, con hero explícito y dos recorridos principales.
-- Diseños con aire, márgenes generosos y jerarquía tipográfica.
-- Tarjetas y superficies con bordes discretos; sombras suaves solo cuando aporten profundidad.
-- Botones con texto de acción claro y jerarquía visual consistente.
-- El color de acento debe utilizarse con moderación; no competir con el CTA principal.
-- Mantener navegación reconocible y navegación móvil sencilla.
-- Formularios de una columna en móvil, etiquetas visibles, instrucciones breves y errores comprensibles.
-- Evitar animaciones que dificulten la lectura; respetar `prefers-reduced-motion`.
+Las secciones que continúan más abajo pueden usar otro carrusel, una cuadrícula fija de imágenes o una imagen editorial única. La decisión se toma según el propósito y la cantidad de contenido; no convertir todas las secciones en carruseles por defecto.
 
-## 6. Fotografía, ilustración y recursos
+Cada tarjeta visual debe tener:
+- Imagen real o autorizada.
+- Título corto y descriptivo.
+- Un párrafo breve.
+- CTA con destino reconocible cuando corresponda.
+- Texto alternativo que describa la imagen; no utilizar el alt como espacio de publicidad.
 
-Priorizar fotografía propia, original o con licencia verificable: terrenos, paisaje contextualizado, hospitalidad, operación, personas trabajando, infraestructura y situaciones reales de gestión turística.
+Los carruseles son un comportamiento de frontend por implementar y probar. Una maqueta estática de Canva no demuestra que el deslizamiento ya funcione.
 
-Evitar fotografías genéricas de stock que hagan pensar en una agencia de viajes o que sugieran clientes, propiedades, instalaciones, proyectos, resultados o alianzas que no existan. No utilizar logos de terceros sin autorización. Registrar para cada activo: archivo, autor/fuente, licencia, fecha y página de destino.
+## 6. Fotografía y recursos
 
-Las formas abstractas y los diagramas pueden apoyar la composición, pero no sustituir indefinidamente las fotografías finales. El hero visual de la fundación actual es conceptual/provisional.
+Priorizar fotografía propia, original o con licencia verificable: paisaje contextualizado, terrenos, hospitalidad, operación turística, personas trabajando, infraestructura y experiencias reales de gestión.
 
-## 7. Accesibilidad y control de calidad visual
+Evitar imágenes genéricas que hagan pensar en una agencia de viajes, o que sugieran clientes, instalaciones, propiedades, proyectos, resultados o alianzas que no existan. No crear un logotipo sustituto: usar el activo oficial una vez entregado/verificado.
 
-Tomar WCAG 2.2 como referencia de diseño y pruebas. Comprobar contraste real de combinaciones, foco visible, navegación por teclado, estructura semántica, textos alternativos, etiquetas de formulario y estados de error. No declarar conformidad WCAG sin evaluación.
+Registrar por cada activo: archivo, autor/fuente, licencia, fecha y sección de destino. Los espacios fotográficos de Canva son placeholders hasta insertar material aprobado.
 
-Revisar desktop, tablet y móvil. Comprobar que los títulos no se desborden, los botones se distingan, las imágenes tengan propósito y las interfaces no dependan solo del color.
+## 7. Accesibilidad y control visual
 
-## 8. Alcance y estado
+Usar WCAG 2.2 como referencia de diseño y pruebas. Comprobar contraste real, foco visible, navegación por teclado, estructura semántica, textos alternativos, etiquetas de formulario y estados de error. No declarar conformidad sin evaluación.
 
-Esta especificación define la dirección visual del sitio institucional y sus tokens iniciales. No representa un Brand Kit global ya aprobado para todos los productos o aplicaciones de JoinHook.
+Revisar escritorio, tablet y móvil. Comprobar que títulos y botones no se desborden, que las imágenes tengan propósito y que la interfaz no dependa solo del color.
 
-La actualización de tokens globales no sustituye una auditoría visual completa de todos los componentes. Los gradientes, ilustraciones, superficies, formularios y estados deben terminar de alinearse en la siguiente revisión visual.
+## 8. Fuente de diseño y estado
 
-No se ha ejecutado build ni QA visual en navegador para esta actualización. Cualquier afirmación sobre renderizado final o contraste medido queda pendiente de verificación.
+La maqueta visual revisada por el usuario es la referencia para el patrón de tarjetas, botones, recuadros, fotografía y exploración vertical. La última página abierta en Canva corresponde al diseño `DAHeZ7EoaBc` (JoinHook institutional homepage website): https://www.canva.com/d/HjshgxcSyLAF43o
+
+La paleta de este documento reemplaza para la web institucional las anteriores especificaciones cromáticas documentadas en archivos de trabajo. No implica que exista un Brand Kit de Canva ni un sistema global aprobado para otros productos.
+
+La identidad institucional JoinHook debe mantenerse separada de Ánrrua. Ánrrua podrá tomar aprendizajes de la experiencia una vez consolidada la web de JoinHook, pero conservará su propia identidad, producto y arquitectura.
+
+**Estado:** criterio visual definido; componentes Angular/CSS, fotografías finales, carruseles, responsive, accesibilidad y QA todavía requieren implementación y evidencia.
