@@ -1,3 +1,18 @@
+## Actualización de estado — 2026-12-21
+
+La dirección visual y de interacción se ha actualizado con la decisión del usuario:
+- Paleta web v1.1 documentada en `VISUAL-IDENTITY.md`.
+- Tokens globales CSS actualizados en `apps/web/src/styles.css`.
+- Especificación de imagen-first, tarjetas y carrusel horizontal en `UX-INTERACTION-DIRECTION-2026-12-21.md`.
+- Los estilos locales de componentes todavía contienen valores de color anteriores y requieren auditoría/alineación; no afirmar que todo el frontend ya refleja la nueva paleta.
+- La interacción de carrusel todavía no se acredita como implementada o probada.
+- El usuario informa que la aplicación Node anterior del hosting fue eliminada y que WordPress + Divi permanece temporalmente público. No se ha realizado inspección independiente del hosting en esta actualización.
+- El código fuente Angular + NestJS permanece en esta rama, sin build, QA funcional ni despliegue.
+
+Los cambios de código CSS aquí registrados se limitan a tokens globales. No hubo cambios en backend, formularios, persistencia ni producción.
+
+---
+
 # Estado de implementación — primera fundación JoinHook web
 
 **Fecha:** 2026-11-24  
