@@ -7,6 +7,21 @@
 
 Este documento reúne el alcance vigente del sitio institucional y sirve como punto de partida para continuar su reconstrucción. No acredita una publicación, funcionamiento productivo ni aprobación legal de los contenidos.
 
+## Actualización operativa y UX — 2026-12-21
+
+Esta sección tiene prioridad sobre referencias anteriores que describan WordPress/Divi como plataforma final o utilicen paletas cromáticas antiguas.
+
+- **Web pública actual:** el usuario informa que joinhook.cl continúa arriba temporalmente con WordPress + Divi. Se mantendrá así hasta que la nueva versión esté construida, probada y aprobada. No eliminar ni modificar esa web antes del relevo.
+- **Hosting:** el usuario informa que ya eliminó la aplicación/estructura Node anterior del hosting. Este dato es una declaración del usuario, no una inspección independiente. No se presume que exista hoy una aplicación Node operativa en cPanel.
+- **Nueva construcción:** el trabajo se realizará por detrás, con Node.js como runtime y la línea técnica Angular + NestJS + TypeScript, arquitectura hexagonal y PostgreSQL como objetivo sujeto a diseño y validación.
+- **Repositorios:** el código histórico y la fundación anterior están preservados en GitHub. No se debe asumir que “no hay nada en repositorios”: la rama `rebuild/angular-nestjs-cloud-first` contiene una fundación Angular + NestJS no compilada. Debe auditarse frente a la nueva dirección UX antes de reutilizarse o reescribirse.
+- **Rama y legado:** `main` conserva el legado Next.js; la reconstrucción está aislada en `rebuild/angular-nestjs-cloud-first`. No sobrescribir `main` ni eliminar historia.
+- **Dirección visual vigente:** paleta mate azul marino `#19334A`, naranja arrayán `#B96843`, verde bosque `#496653`, verde salvia `#91A88F`, calipso `#78B9C8`, marfil `#F5F2EA`, carbón `#26343B` y arena corteza `#D9C9B8`. Ver `VISUAL-IDENTITY.md`.
+- **Experiencia de usuario:** priorizar fotografía protagonista, títulos directos, párrafos cortos por imagen, tarjetas consistentes, CTA claros y profundización progresiva. La sección “Encuentra tu camino para avanzar” se define como carrusel horizontal izquierda/derecha; otras secciones decidirán entre carrusel y cuadrícula fija según el contenido. Ver `UX-INTERACTION-DIRECTION-2026-12-21.md`.
+- **Ánrrua:** queda para una fase posterior, después de consolidar el sitio institucional JoinHook. Mantener proyectos, datos y decisiones separados.
+
+Estado actual de la reconstrucción: documentos y código fuente están en GitHub; no hay build, QA funcional ni despliegue acreditado. La publicación WordPress/Divi temporal se mantiene mientras la nueva versión se desarrolla de forma aislada.
+
 ## 1. Fuente de verdad y límites de repositorio
 
 - El código del nuevo sitio se mantiene en la carpeta `rebuild/` de esta rama.
