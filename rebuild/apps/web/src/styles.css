@@ -1,15 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
 :root {
-  /* JoinHook web palette v1.1 — agreed 2026-12-21. */
+  /* JoinHook web palette v1.1 — approved 2026-12-21. */
   --jh-paper: #F5F2EA;
   --jh-paper-soft: #D9C9B8;
   --jh-surface: #FFFFFF;
+  --jh-surface-soft: #EBE8DF;
   --jh-ink: #26343B;
   --jh-primary: #19334A;
-  --jh-primary-dark: #19334A;
+  --jh-primary-dark: #142A3D;
   --jh-accent: #B96843;
-  --jh-accent-dark: #B96843;
+  --jh-accent-ink: #945034;
+  --jh-accent-dark: #945034;
   --jh-accent-soft: #D9C9B8;
   --jh-forest: #496653;
   --jh-sage: #91A88F;
@@ -38,7 +40,7 @@ body {
 }
 button, input, select, textarea { font: inherit; }
 a:focus-visible, button:focus-visible {
-  outline: 3px solid var(--jh-accent);
+  outline: 3px solid var(--jh-accent-ink);
   outline-offset: 4px;
 }
 ::selection { background: var(--jh-accent-soft); color: var(--jh-ink); }
