@@ -1,38 +1,53 @@
 {
   "name": "@joinhook/rebuild",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^24.15.0"
+    "node": "^24.15.0 || ^26.0.0"
   },
   "scripts": {
     "dev:web": "ng serve joinhook-web",
     "dev:api": "nest start --watch --config apps/api/nest-cli.json",
-    "build:web": "ng build joinhook-web",
+    "build:web": "ng build joinhook-web --configuration production",
     "build:api": "nest build --config apps/api/nest-cli.json",
-    "start:api": "node apps/api/dist/main.js"
+    "check:api": "tsc --project apps/api/tsconfig.build.json --noEmit",
+    "test:web": "ng test joinhook-web --watch=false",
+    "test:api": "vitest run --config vitest.api.config.ts",
+    "test": "npm run test:unit && npm run test:e2e",
+    "verify:static": "node scripts/verify-static-output.mjs dist/web/browser",
+    "package:cpanel:staging": "node scripts/prepare-cpanel-staging.mjs dist/web/browser dist/cpanel-staging",
+    "verify:build": "npm test && npm run build:web && npm run check:api && npm run build:api && npm run verify:static",
+    "preview:cloudflare": "npm run build:web && wrangler preview",
+    "deploy:cloudflare": "npm run build:web && wrangler deploy",
+    "test:unit": "npm run test:web && npm run test:api",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
   },
   "dependencies": {
-    "@angular/common": "22.3.0",
-    "@angular/compiler": "22.3.0",
-    "@angular/core": "22.3.0",
-    "@angular/forms": "22.3.0",
-    "@angular/platform-browser": "22.3.0",
-    "@angular/router": "22.3.0",
-    "@nestjs/common": "12.6.0",
-    "@nestjs/core": "12.6.0",
-    "@nestjs/platform-express": "12.6.0",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@nestjs/common": "12.7.3",
+    "@nestjs/core": "12.7.3",
+    "@nestjs/platform-express": "12.7.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@angular/build": "22.3.0",
-    "@angular/cli": "22.3.0",
-    "@angular/compiler-cli": "22.3.0",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
     "@nestjs/cli": "12.0.15",
-    "@nestjs/schematics": "12.0.15",
-    "@types/node": "^24.0.0",
-    "typescript": "6.0.3"
+    "@nestjs/schematics": "12.0.17",
+    "@types/node": "26.6.12",
+    "jsdom": "31.3.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.176.0",
+    "@playwright/test": "1.66.1"
   }
 }

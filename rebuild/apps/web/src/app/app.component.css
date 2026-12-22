@@ -1,13 +1,13 @@
 :host { display: block; }
 .skip-link { position: absolute; z-index: 100; top: .5rem; left: .5rem; transform: translateY(-160%); padding: .8rem 1rem; border-radius: .5rem; background: var(--jh-ink); color: white; }
 .skip-link:focus { transform: translateY(0); }
-.site-header { position: sticky; z-index: 30; top: 0; border-bottom: 1px solid var(--jh-line); background: rgb(248 247 242 / 94%); backdrop-filter: blur(16px); }
+.site-header { position: sticky; z-index: 30; top: 0; border-bottom: 1px solid var(--jh-line); background: rgb(245 242 234 / 94%); backdrop-filter: blur(16px); }
 .header-inner { width: min(100% - 3rem, var(--jh-container)); min-height: 5.6rem; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand { display: inline-flex; align-items: center; gap: .8rem; min-width: 15rem; text-decoration: none; }
 .brand-mark { display: grid; width: 2.65rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--jh-line-strong); border-radius: 50%; color: var(--jh-primary); font-family: var(--jh-display); font-size: 1.55rem; }
 .brand-copy { display: grid; gap: .15rem; }
 .brand-copy strong, .footer-brand { color: var(--jh-ink); font-family: var(--jh-display); font-size: 1.45rem; font-weight: 600; letter-spacing: -.04em; }
-.brand-copy small { color: var(--jh-muted); font-size: .68rem; letter-spacing: .01em; }
+.brand-copy small { color: var(--jh-ink); font-size: .68rem; letter-spacing: .01em; }
 .primary-navigation { display: flex; align-items: center; justify-content: flex-end; gap: clamp(.8rem, 1.35vw, 1.55rem); }
 .primary-navigation a { color: var(--jh-muted); font-size: .82rem; font-weight: 550; text-decoration: none; transition: color 160ms ease; }
 .primary-navigation a:hover, .primary-navigation a.is-active { color: var(--jh-ink); }

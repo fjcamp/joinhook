@@ -18,53 +18,79 @@
     </p>
   </div>
 
-  <div class="hero-art" role="img" aria-label="Composición gráfica conceptual sobre territorio, gestión y experiencia">
-    <div class="art-orbit orbit-one"></div>
-    <div class="art-orbit orbit-two"></div>
-    <div class="art-landscape">
-      <div class="landscape-line line-one"></div>
-      <div class="landscape-line line-two"></div>
-      <div class="landscape-line line-three"></div>
+  <figure class="hero-photo-slot">
+    <div class="hero-photo-placeholder" role="img" aria-label="Espacio reservado para una fotografía territorial propia o con licencia verificada">
+      <span class="photo-status">IMAGEN EDITORIAL PENDIENTE</span>
+      <strong>Territorio · hospitalidad · proyectos</strong>
+      <small>La fotografía final se incorporará cuando su origen y autorización estén comprobados.</small>
     </div>
-    <div class="art-label label-top">TERRITORIO</div>
-    <div class="art-label label-bottom">GESTIÓN · EXPERIENCIA</div>
-    <div class="art-stamp">JH<span>·</span>01</div>
-  </div>
+    <figcaption>Fotografía propia o autorizada pendiente de selección y registro.</figcaption>
+  </figure>
   <div class="hero-footer">
     <span>Villarrica · Araucanía · Chile</span>
     <span>01 / 06</span>
   </div>
 </section>
 
-<section class="audiences section-shell">
+<section class="paths-section section-shell" aria-labelledby="paths-heading">
   <div class="section-heading">
-    <p class="eyebrow">DOS RECORRIDOS PRINCIPALES</p>
-    <h2>No todos los proyectos necesitan lo mismo.</h2>
-    <p>Reconoce tu necesidad y encuentra un punto de partida claro.</p>
+    <p class="eyebrow">EXPLORA POR NECESIDAD</p>
+    <h2 id="paths-heading">Encuentra tu camino para avanzar.</h2>
+    <p>Reconoce tu situación y explora un punto de partida. Cada recorrido amplía la información antes de invitarte a conversar.</p>
   </div>
 
-  <div class="audience-grid">
-    <article class="audience-card audience-land">
-      <span class="card-index">01 / TERRENOS Y ESPACIOS</span>
-      <div class="card-graphic terrain-graphic" aria-hidden="true"><span></span><span></span><span></span></div>
-      <h3>Tengo un terreno con potencial turístico.</h3>
-      <p>Quiero conocer qué posibilidades existen, qué condiciones debo revisar y cómo transformar una idea en un proyecto ordenado.</p>
-      <a class="card-link" routerLink="/servicios/terrenos-potencial-turistico">Evaluar el potencial de mi terreno <span aria-hidden="true">↗</span></a>
-    </article>
-
-    <article class="audience-card audience-business">
-      <span class="card-index">02 / NEGOCIOS TURÍSTICOS</span>
-      <div class="card-graphic business-graphic" aria-hidden="true"><span></span><span></span><span></span></div>
-      <h3>Ya tengo un negocio turístico.</h3>
-      <p>Necesito ordenar procesos, mejorar la operación, revisar la experiencia del visitante o priorizar oportunidades de mejora.</p>
-      <a class="card-link" routerLink="/servicios/negocios-turisticos">Ordenar mi negocio turístico <span aria-hidden="true">↗</span></a>
-    </article>
+  <div class="carousel-toolbar">
+    <p class="carousel-hint">Desliza las tarjetas o utiliza los controles para explorar.</p>
+    <div class="carousel-controls" aria-label="Controles del carrusel">
+      <button type="button" aria-label="Desplazar tarjetas hacia la izquierda" (click)="scrollPaths(-1)">←</button>
+      <button type="button" aria-label="Desplazar tarjetas hacia la derecha" (click)="scrollPaths(1)">→</button>
+    </div>
   </div>
 
-  <p class="audience-footnote">
-    ¿Tu iniciativa está en desarrollo? También podemos revisar el punto en que se encuentra y los próximos pasos.
-    <a routerLink="/formulario-clientes">Revisar mi proyecto</a>
-  </p>
+  <div
+    #pathTrack
+    id="joinhook-paths"
+    class="path-track"
+    role="region"
+    aria-label="Recorridos de JoinHook"
+    aria-roledescription="carrusel"
+    tabindex="0">
+    <article class="path-card">
+      <div class="path-card-media media-land" role="img" aria-label="Espacio pendiente para fotografía autorizada de un terreno y su entorno">
+        <span>FOTOGRAFÍA PENDIENTE</span>
+      </div>
+      <div class="path-card-copy">
+        <span class="card-index">01 / TERRENOS Y ESPACIOS</span>
+        <h3>Conoce el potencial antes de invertir.</h3>
+        <p>Revisamos contigo el contexto del terreno, su acceso, los servicios conocidos y las condiciones que conviene estudiar antes de definir un proyecto turístico.</p>
+        <a class="card-link" routerLink="/servicios/terrenos-potencial-turistico">Evaluar el potencial de mi terreno <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="path-card">
+      <div class="path-card-media media-business" role="img" aria-label="Espacio pendiente para fotografía autorizada de hospitalidad y operación turística">
+        <span>FOTOGRAFÍA PENDIENTE</span>
+      </div>
+      <div class="path-card-copy">
+        <span class="card-index">02 / NEGOCIOS TURÍSTICOS</span>
+        <h3>Ordena lo que ya está en marcha.</h3>
+        <p>Alojamientos, restaurantes y servicios turísticos pueden revisar sus procesos, coordinación y experiencia del visitante para identificar oportunidades concretas de mejora.</p>
+        <a class="card-link" routerLink="/servicios/negocios-turisticos">Ordenar mi negocio turístico <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="path-card">
+      <div class="path-card-media media-project" role="img" aria-label="Espacio pendiente para fotografía autorizada de personas planificando un proyecto">
+        <span>FOTOGRAFÍA PENDIENTE</span>
+      </div>
+      <div class="path-card-copy">
+        <span class="card-index">03 / PROYECTOS EN DESARROLLO</span>
+        <h3>Dale estructura a una idea turística.</h3>
+        <p>Cuando una iniciativa todavía está tomando forma, ayudamos a ordenar sus componentes, preguntas pendientes y próximos pasos.</p>
+        <a class="card-link" routerLink="/formulario-clientes">Revisar mi proyecto <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="services-section">

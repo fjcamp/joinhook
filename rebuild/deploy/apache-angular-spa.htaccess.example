@@ -1,0 +1,49 @@
+# JoinHook Angular static SPA — staging/prod template.
+# Apply only inside the isolated Angular document root.
+# Do NOT replace a live WordPress/.htaccess file or a Passenger application config without review.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Missing static files must stay 404. Never return index.html for missing JS/CSS/images.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} \.(?:avif|css|gif|ico|jpe?g|js|json|map|mjs|otf|png|svg|ttf|txt|webmanifest|webp|woff2?)$ [NC]
+  RewriteRule ^ - [R=404,L]
+
+  # Existing files and directories are served directly.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Angular client-side routes.
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # STAGING ONLY: uncomment the next line in the staging document root.
+  # Remove it for public production after the launch gate.
+  # Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+
+  # HTML must revalidate so each release can activate the matching hashed bundles.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # Angular outputHashing=all makes JS/CSS filenames version-specific.
+  <FilesMatch "\.(?:css|js|mjs)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Shorter cache for manually named images, icons and fonts.
+  <FilesMatch "\.(?:avif|gif|ico|jpe?g|otf|png|svg|webp|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

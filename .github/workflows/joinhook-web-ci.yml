@@ -1,0 +1,152 @@
+name: JoinHook Web — CI and cPanel staging package
+
+on:
+  pull_request:
+    branches:
+      - rebuild/angular-nestjs-cloud-first
+    paths:
+      - "rebuild/**"
+      - ".github/workflows/joinhook-web-ci.yml"
+  push:
+    branches:
+      - feature/web-ux-cpanel-hardening-2026-12-22-2
+    paths:
+      - "rebuild/**"
+      - ".github/workflows/joinhook-web-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: joinhook-web-ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-package:
+    name: Test, build and package staging ZIP
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Require committed lockfile
+        working-directory: rebuild
+        shell: bash
+        run: |
+          if [ ! -s package-lock.json ]; then
+            echo "::error::Missing rebuild/package-lock.json. Generate it locally with Node 26 using npm install, review it, and commit it before CI can run reproducibly."
+            exit 1
+          fi
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: rebuild/.nvmrc
+          cache: npm
+          cache-dependency-path: rebuild/package-lock.json
+
+      - name: Install exact dependency tree
+        working-directory: rebuild
+        run: npm ci
+
+      - name: Dependency security audit
+        working-directory: rebuild
+        run: npm audit --audit-level=high
+
+      - name: Install Chromium for browser tests
+        working-directory: rebuild
+        run: npx playwright install --with-deps chromium
+
+      - name: Run unit and end-to-end tests
+        working-directory: rebuild
+        run: npm test
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: joinhook-playwright-report-${{ github.sha }}
+          path: |
+            rebuild/playwright-report/
+            rebuild/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 6
+
+      - name: Build Angular frontend
+        working-directory: rebuild
+        run: npm run build:web
+
+      - name: Check Angular static output
+        working-directory: rebuild
+        run: npm run verify:static
+
+      - name: Check NestJS types and build
+        working-directory: rebuild
+        run: npm run check:api && npm run build:api
+
+      - name: Prepare cPanel staging tree
+        working-directory: rebuild
+        run: npm run package:cpanel:staging
+
+      - name: Create ZIP and SHA-256 checksum
+        working-directory: rebuild
+        shell: bash
+        env:
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/packages
+          ZIP_NAME="joinhook-web-cpanel-staging-${BUILD_SHA}.zip"
+          (cd dist/cpanel-staging && zip -X -qr "../packages/${ZIP_NAME}" .)
+          (cd dist/packages && sha256sum "${ZIP_NAME}" > "${ZIP_NAME}.sha256")
+          unzip -t "dist/packages/${ZIP_NAME}"
+          echo "Created dist/packages/${ZIP_NAME}"
+          cat "dist/packages/${ZIP_NAME}.sha256"
+
+      - name: Upload staging ZIP and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: joinhook-web-cpanel-staging-${{ github.sha }}
+          path: rebuild/dist/packages/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  attest-package:
+    name: Attest ZIP provenance
+    needs: build-test-package
+    if: >-
+      success() &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download the exact build artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: joinhook-web-cpanel-staging-${{ github.sha }}
+          path: artifacts
+
+      - name: Verify SHA-256 before attesting
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum -c ./*.sha256
+
+      - name: Create GitHub build provenance
+        uses: actions/attest@59d89421af93a897026c735860bf21b6eb4f7b26
+        with:
+          subject-path: artifacts/*.zip
