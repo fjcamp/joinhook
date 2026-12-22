@@ -37,7 +37,7 @@ El API NestJS, cuando esté listo, será un servicio separado (por ejemplo api-s
 2. Confirmar SSL/AutoSSL para staging antes de forzar HTTPS.
 3. Obtener un respaldo y comprobar una restauración en entorno aislado.
 4. Crear package-lock.json usando Node/NPM seleccionados y versionarlo. En este repositorio actualmente no se encontró lockfile.
-5. Confirmar el directorio real emitido por Angular 22 Application Builder; esta configuración puede generar dist/web/browser. El paquete CI debe inspeccionar el artefacto y no asumir el nivel sin comprobarlo.
+5. Angular Application Builder entrega para alojamiento estático el contenido de dist/web/browser. Confirmarlo en el primer build real y empaquetar ese directorio, no la carpeta padre completa.
 6. Revisar todas las rutas de SITE-MAP.md, metadata y redirecciones 301 desde URLs históricas.
 7. Incorporar fotografías únicamente cuando origen, licencia/autorización, texto alternativo y destino editorial estén registrados.
 
@@ -56,11 +56,17 @@ apache-angular-spa.htaccess.example es una plantilla para un document root Angul
 
 No copiar este archivo encima del .htaccess existente de WordPress o Passenger. En staging limpio, instalarlo después de guardar una copia de la configuración anterior. En producción, cualquier combinación de reglas debe revisarse para no interferir con WordPress, Passenger, AutoSSL o reglas del proveedor.
 
+En staging, activar el header X-Robots-Tag: noindex, nofollow, noarchive. Retirarlo al generar el artefacto o configuración de producción. El HTML de producción no debe llevar una directiva noindex heredada del staging.
+
 ## Node.js y cPanel
 
 Node.js no es necesario para servir el frontend estático. Solo será requerido para compilar en CI y ejecutar el API NestJS, si se decide alojarlo en cPanel.
 
 Para construir Angular 22 se debe usar Node 22.22.3+, 24.15+ o 26.x según la matriz oficial de compatibilidad. Preferir Node 26 Active LTS en CI; Node 24 es alternativa Maintenance LTS. Node 20 está EOL y no es una base aceptable para la nueva línea.
+
+CloudLinux Node.js Selector usa Passenger y sus versiones disponibles dependen del sistema operativo del servidor: Node 26 está publicado para CloudLinux 8 y 9; Node 24 para 8, 9 y 10. No asumir que la cuenta dispone de esas versiones; verificar el selector real y el OS de la máquina.
+
+CloudLinux documenta una limitación de Passenger al cargar módulos ECMAScript directamente. El API NestJS de esta rama se configuró como CommonJS en su package.json específico y se incluye un ejemplo de startup CJS para evitar depender de un wrapper ESM. El resultado debe validarse con el Passenger exacto del proveedor antes de aceptar el despliegue.
 
 Para alojar NestJS en cPanel, comprobar en la cuenta real:
 - Node 24 o 26 disponible en Setup Node.js App / CloudLinux Node.js Selector;
@@ -89,6 +95,10 @@ Si solo aparece Node 20.20.2, no desplegar una nueva aplicación NestJS allí. M
 11. Ejecutar QA móvil/teclado/accesibilidad y probar formularios (todavía desconectados).
 12. Guardar SHA, artefacto, fecha, evidencia y resultado en bitácora.
 
+## Mejora SEO recomendada
+
+La primera compilación debe asegurar que las rutas de Angular funcionan con fallback SPA. En una segunda iteración, incorporar prerenderizado estático de las rutas públicas mediante Angular SSR/SSG en CI. Angular puede generar HTML por ruta y copiarlo como archivos estáticos, sin mantener un Node server en cPanel. No activar outputMode static hasta configurar y probar Server Routes y las rutas reales de la web; el objetivo es SEO/rendering, no añadir un servidor productivo.
+
 ## Gate de promoción a producción
 
 No sustituir WordPress/Divi hasta cumplir todos:
@@ -114,7 +124,7 @@ No sustituir WordPress/Divi hasta cumplir todos:
 ## Estado del frontend al 22-12-2026
 
 - Angular y NestJS están versionados bajo rebuild/.
-- La Home tiene una primera implementación de carrusel accesible y espacios marcados para fotografía autorizada; aún faltan activos visuales reales.
+- La Home tiene una primera implementación de carrusel horizontal con controles y espacios marcados para fotografía autorizada; aún faltan activos visuales reales.
 - El formulario de captación se mantiene deshabilitado deliberadamente.
 - No se encontró package-lock.json, no se ha confirmado un build, QA funcional ni despliegue de esta rama.
 - La rama de mejora es una propuesta separada; no está fusionada a la rama base de reconstrucción.
