@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "joinhook-web-lab",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist/web/browser",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {
+    "vars": {
+      "JOINHOOK_ENVIRONMENT": "preview"
+    }
+  }
+}
