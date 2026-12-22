@@ -19,7 +19,7 @@ npm --version
 git --version
 ~~~
 
-Node debe ser 26.x.
+Node debe ser 26.15.1.
 
 ## 2. Descargar la rama de trabajo
 
@@ -85,6 +85,15 @@ Abrir http://localhost:4200. El servidor de desarrollo recarga la interfaz al gu
 
 Para detenerlo, presionar Ctrl+C en la terminal.
 
+Para Playwright E2E en Windows 11 o posterior:
+
+~~~powershell
+npx playwright install chromium
+npm run test:e2e
+~~~
+
+En Windows 10, ejecutar la interfaz local y las pruebas unitarias; usar GitHub Actions Linux para las pruebas E2E si Chromium no es compatible con el sistema.
+
 ## 5. Comprobaciones adicionales
 
 ~~~powershell
@@ -121,4 +130,4 @@ Extensiones recomendadas:
 
 ## Estado
 
-La configuración y las pruebas están versionadas, pero la instalación, el lockfile, la ejecución local y la compilación deben confirmarse en un PC con Node 26.15.1 y acceso a npm.
+La configuración y las pruebas están versionadas, pero la instalación, el lockfile, la ejecución local y la compilación deben confirmarse en un PC con Node 26.15.1.15.1 y acceso a npm.
