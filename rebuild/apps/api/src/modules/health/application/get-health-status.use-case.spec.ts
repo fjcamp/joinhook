@@ -16,13 +16,12 @@ describe('GetHealthStatusUseCase', () => {
       },
     };
 
-    const reader: HealthStatusReaderPort = {
-      read: vi.fn(() => status),
-    };
+    const read = vi.fn(() => status);
+    const reader: HealthStatusReaderPort = { read };
 
     const useCase = new GetHealthStatusUseCase(reader);
 
     expect(useCase.execute()).toEqual(status);
-    expect(reader.read).toHaveBeenCalledOnce();
+    expect(read).toHaveBeenCalledOnce();
   });
 });
