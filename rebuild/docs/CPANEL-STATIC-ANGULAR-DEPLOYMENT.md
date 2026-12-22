@@ -31,6 +31,27 @@ El API NestJS, cuando esté listo, será un servicio separado (por ejemplo api-s
 - No asumir rutas antiguas /home/... como vigentes; son antecedentes de instalaciones previas.
 - No alojar credenciales ni archivos .env en public_html.
 
+## Inventario integral de cPanel y dominio
+
+| Componente | Qué verificar | Regla de no regresión |
+|---|---|---|
+| Dominios y DNS | dominio principal, subdominios, A/AAAA/CNAME, TTL y nameservers | staging usa subdominio aislado; no modificar A/AAAA/MX de producción en una prueba. |
+| Document root | ruta real del dominio/subdominio y permisos | separar staging de WordPress/Divi y de cualquier Application Root Passenger. |
+| Servidor web | Apache/LiteSpeed, módulos mod_rewrite/mod_headers, AllowOverride y soporte .htaccess | comprobar en staging; no suponer que toda directiva Options está permitida. |
+| TLS/SSL | AutoSSL, certificado y redirección HTTPS en cada subdominio | HTTPS verificado antes de publicar; evitar loops con proxy/HTTPS del proveedor. |
+| Node/Passenger | OS CloudLinux, selector Node, versión, Application Root, startup file, logs, reinicio | solo API; no usar Passenger para el frontend estático. |
+| Recursos LVE | CPU, RAM, Entry Processes, NPROC, IO/IOPS, disco, inodos y throttling | build fuera del hosting; observar consumo real en staging. |
+| Bases de datos | motor disponible, versión, host/socket, cuotas, usuarios, grants, conexiones locales y remotas | no declarar PostgreSQL operativo hasta completar prueba de conexión y restauración. |
+| Correo | MX, SPF, DKIM, DMARC, buzones y SMTP transaccional | no cambiar correo o MX durante el reemplazo web; el formulario debe usar un canal validado. |
+| Tareas programadas | Cron Jobs, zona horaria, propietario, logs y solapamientos | no crear cron sin caso de uso, bloqueo y observabilidad. |
+| Seguridad | usuarios cPanel/FTP/SSH, 2FA si disponible, permisos, firewall, WAF/ModSecurity, IP allowlist | mínimo privilegio; secretos fuera de public_html y del repositorio. |
+| Respaldos y logs | copias automáticas, retención, restauración, error/access logs y logs Passenger | hacer copia antes de cada cambio y probar restore, no solo confirmar que el backup existe. |
+| Caché/CDN | cache del proveedor, Cloudflare si se utiliza, TTL, invalidación y proxy | no cachear HTML de modo que mantenga bundles antiguos; no introducir CDN en paralelo sin comprobar DNS y SSL. |
+
+### Reglas específicas de .htaccess
+
+La plantilla `apache-angular-spa.htaccess.example` solo aplica en un document root limpio. Algunos alojamientos restringen `Options` por `AllowOverride`; si esa directiva causa HTTP 500, no modificar producción: retirar o ajustar la directiva en staging y consultar al proveedor. También debe confirmarse que mod_rewrite y mod_headers estén disponibles. Si el servidor real usa OpenLiteSpeed o una configuración distinta a la ficha comercial, verificar expresamente el comportamiento de .htaccess antes de desplegar.
+
 ## Requisitos antes de desplegar
 
 1. Crear/verificar subdominio staging con document root separado del sitio público actual.
