@@ -35,13 +35,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Node.js 26
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version-file: rebuild/.nvmrc
-          cache: npm
-          cache-dependency-path: rebuild/package-lock.json
-
       - name: Require committed lockfile
         working-directory: rebuild
         shell: bash
@@ -50,6 +43,13 @@ jobs:
             echo "::error::Missing rebuild/package-lock.json. Generate it locally with Node 26 using npm install, review it, and commit it before CI can run reproducibly."
             exit 1
           fi
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: rebuild/.nvmrc
+          cache: npm
+          cache-dependency-path: rebuild/package-lock.json
 
       - name: Install exact dependency tree
         working-directory: rebuild
