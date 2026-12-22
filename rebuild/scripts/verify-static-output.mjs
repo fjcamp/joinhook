@@ -1,7 +1,6 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { pathToFileURL } from 'node:url';
 
 const outputArgument = process.argv[2] ?? 'dist/web/browser';
 const outputDirectory = path.resolve(process.cwd(), outputArgument);
