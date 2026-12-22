@@ -60,6 +60,7 @@ Después de que el lockfile exista en Git, utilizar npm ci para instalaciones li
 
 ~~~powershell
 npm ci
+npx playwright install chromium
 ~~~
 
 Si npm install falla, no borrar el lockfile ni cambiar versiones a ciegas. Guardar el mensaje completo.
@@ -67,6 +68,7 @@ Si npm install falla, no borrar el lockfile ni cambiar versiones a ciegas. Guard
 ## 4. Ejecutar pruebas y abrir la web
 
 ~~~powershell
+npm run test:unit
 npm test
 npm run build:web
 npm run dev:web
@@ -94,6 +96,8 @@ Desde la carpeta rebuild:
 ~~~powershell
 code .
 ~~~
+
+La primera ejecución de Playwright necesita descargar Chromium. En Windows 11 o posterior se puede instalar con el comando anterior. En equipos Windows 10, usar la web local con npm run dev:web y dejar las pruebas E2E en GitHub Actions Linux si el navegador ya no está soportado oficialmente por la versión instalada.
 
 Extensiones recomendadas:
 - Angular Language Service.
