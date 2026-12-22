@@ -15,6 +15,7 @@ La carpeta rebuild mantiene la reconstrucción institucional separada del legado
 - Node 26 LTS para desarrollo y CI; Node 24.15+ como alternativa compatible.
 - NestJS 12.7.3, arquitectura hexagonal y CommonJS para posible Passenger.
 - Vitest 5.1.2 + jsdom 31.3.0.
+- Playwright 1.66.1 + Chromium para E2E.
 - Wrangler 4.176.0 para Cloudflare Worker Previews.
 - PostgreSQL continúa como destino potencial sin conexión validada.
 
