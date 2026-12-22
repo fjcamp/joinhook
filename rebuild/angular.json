@@ -18,7 +18,7 @@
             "outputPath": "dist/web",
             "inlineStyleLanguage": "css",
             "styles": ["apps/web/src/styles.css"],
-            "assets": []
+            "assets": ["apps/web/src/assets"]
           },
           "configurations": {
             "production": {
