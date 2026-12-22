@@ -75,6 +75,24 @@ try {
     }
   }
 
+  const secretPatterns = [
+    ['private key', /-----BEGIN (?:RSA |EC |OPENSSH |)PRIVATE KEY-----/],
+    ['GitHub token', /\\bgh[pousr]_[A-Za-z0-9_]{30,}\\b/],
+    ['GitHub fine-grained token', /\\bgithub_pat_[A-Za-z0-9_]{30,}\\b/],
+    ['AWS access key ID', /\\bAKIA[0-9A-Z]{16}\\b/],
+    ['PGP private key', /-----BEGIN PGP PRIVATE KEY BLOCK-----/],
+  ];
+  const textExtensions = new Set(['.html', '.js', '.css', '.json', '.txt', '.xml', '.svg', '.webmanifest']);
+  for (const file of files) {
+    if (!textExtensions.has(path.extname(file).toLowerCase())) continue;
+    const content = await readFile(file, 'utf8');
+    for (const [label, pattern] of secretPatterns) {
+      if (pattern.test(content)) {
+        fail(`Possible ${label} found in public output file: ${path.relative(outputDirectory, file)}`);
+      }
+    }
+  }
+
   const forbidden = relativeFiles.filter((relativePath) => {
     const normalized = relativePath.replaceAll('\\', '/');
     const lower = normalized.toLowerCase();
