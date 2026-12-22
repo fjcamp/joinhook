@@ -149,3 +149,43 @@ No sustituir WordPress/Divi hasta cumplir todos:
 - El formulario de captación se mantiene deshabilitado deliberadamente.
 - No se encontró package-lock.json, no se ha confirmado un build, QA funcional ni despliegue de esta rama.
 - La rama de mejora es una propuesta separada; no está fusionada a la rama base de reconstrucción.
+
+
+## Generación y descarga del ZIP de staging
+
+El ZIP no se crea manualmente desde el código fuente ni desde una carpeta de node_modules. Se genera solo después de:
+- npm ci con package-lock.json versionado;
+- npm test;
+- npm audit --audit-level=high;
+- build Angular;
+- comprobación de rutas JS/CSS y recursos;
+- type check y build API.
+
+El workflow `.github/workflows/joinhook-web-ci.yml` produce:
+- `joinhook-web-cpanel-staging-<SHA>.zip`;
+- `joinhook-web-cpanel-staging-<SHA>.zip.sha256`;
+- atestación GitHub de procedencia del ZIP, cuando la ejecución proviene de la rama del repositorio.
+
+La retención del artefacto está fijada en 14 días. La descarga se realiza desde Actions → ejecución del SHA → Artifacts. No se debe publicar un enlace de descarga externo permanente ni almacenar ZIP en el repositorio.
+
+Verificación en Windows:
+```powershell
+Get-FileHash .\joinhook-web-cpanel-staging-<SHA>.zip -Algorithm SHA256
+Get-Content .\joinhook-web-cpanel-staging-<SHA>.zip.sha256
+gh attestation verify .\joinhook-web-cpanel-staging-<SHA>.zip --repo fjcamp/joinhook
+```
+
+La atestación requiere GitHub CLI actualizado. Si no se dispone de gh, el SHA-256 sigue siendo obligatorio; la comprobación de procedencia criptográfica quedará pendiente y no se debe afirmar como verificada.
+
+El paso operativo completo de cPanel está documentado en `CPANEL-ZIP-VERIFICATION-AND-EXTRACTION.md`.
+
+## Preparación de prueba cloud
+
+Para revisar la interfaz sin cPanel se prepara un Worker Preview independiente en Cloudflare:
+- nombre `joinhook-web-lab`;
+- root `rebuild/`;
+- build `npm ci && npm run build:web`;
+- preview `npx wrangler preview`;
+- sin custom domain, sin joinhook.cl y sin recursos productivos.
+
+Los Worker Previews son públicos por defecto; habilitar Cloudflare Access antes de compartir una preview con contenido privado. La configuración no crea ni autoriza por sí misma una cuenta Cloudflare ni un despliegue.
