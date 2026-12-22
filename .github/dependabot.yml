@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/rebuild"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "rebuild"
+    commit-message:
+      prefix: "deps(rebuild)"
+    groups:
+      angular-framework:
+        patterns:
+          - "@angular/*"
+      nestjs:
+        patterns:
+          - "@nestjs/*"
+      testing-and-tooling:
+        patterns:
+          - "vitest"
+          - "jsdom"
+          - "typescript"
+          - "wrangler"
+          - "@types/node"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:30"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "ci(deps)"
