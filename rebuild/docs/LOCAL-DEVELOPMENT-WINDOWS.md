@@ -60,7 +60,6 @@ Después de que el lockfile exista en Git, utilizar npm ci para instalaciones li
 
 ~~~powershell
 npm ci
-npx playwright install chromium
 ~~~
 
 Si npm install falla, no borrar el lockfile ni cambiar versiones a ciegas. Guardar el mensaje completo.
@@ -69,10 +68,18 @@ Si npm install falla, no borrar el lockfile ni cambiar versiones a ciegas. Guard
 
 ~~~powershell
 npm run test:unit
-npm test
 npm run build:web
 npm run dev:web
 ~~~
+
+En Windows 11 o posterior, instala Chromium una vez y ejecuta las pruebas E2E:
+
+~~~powershell
+npx playwright install chromium
+npm run test:e2e
+~~~
+
+En Windows 10, usa npm run test:unit y npm run dev:web localmente; ejecuta las pruebas E2E en GitHub Actions sobre Linux. El comando combinado npm test incluye unitarias + E2E y requiere Chromium disponible.
 
 Abrir http://localhost:4200. El servidor de desarrollo recarga la interfaz al guardar archivos.
 
@@ -97,7 +104,7 @@ Desde la carpeta rebuild:
 code .
 ~~~
 
-La primera ejecución de Playwright necesita descargar Chromium. En Windows 11 o posterior se puede instalar con el comando anterior. En equipos Windows 10, usar la web local con npm run dev:web y dejar las pruebas E2E en GitHub Actions Linux si el navegador ya no está soportado oficialmente por la versión instalada.
+Playwright 1.66.1 documenta Windows 11+ como sistema compatible. En equipos Windows 10, conservar la vista local de Angular y ejecutar las pruebas E2E en GitHub Actions sobre Linux.
 
 Extensiones recomendadas:
 - Angular Language Service.
@@ -114,4 +121,4 @@ Extensiones recomendadas:
 
 ## Estado
 
-La configuración y las pruebas están versionadas, pero la instalación, el lockfile, la ejecución local y la compilación deben confirmarse en un PC con Node 26 y acceso a npm.
+La configuración y las pruebas están versionadas, pero la instalación, el lockfile, la ejecución local y la compilación deben confirmarse en un PC con Node 26.15.1 y acceso a npm.
