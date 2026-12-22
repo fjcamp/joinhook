@@ -94,3 +94,14 @@ El entorno de esta sesión no pudo descargar dependencias ni generar un lockfile
 10. Cambiar producción solo con aprobación expresa.
 
 **Regla:** no hay ZIP de descarga hasta que el workflow complete sus gates. Código versionado no equivale a build verificado. NO EVIDENCE = NO CLAIM.
+
+## Primera ejecución GitHub Actions
+
+- Commit: `0992eed0b22ead3f47c3f1161e3d3802b9e35d5b`
+- Workflow: `JoinHook Web — CI and cPanel staging package`
+- Run: https://github.com/fjcamp/joinhook/actions/runs/50973525574
+- Resultado: `failure` en el paso `Require committed lockfile`.
+- La comprobación detectó que `rebuild/package-lock.json` no existe.
+- Node setup, npm ci, audit, Vitest, Playwright, builds, ZIP y atestación fueron omitidos.
+- Interpretación: el workflow se activó y aplicó el gate previsto; todavía no existe evidencia de instalación o compilación.
+- Próxima acción necesaria en PC con Node 26.15.1: `npm install` en `rebuild/`, revisar y versionar package-lock.json; luego ejecutar CI otra vez.
