@@ -1,30 +1,32 @@
 # Nueva web JoinHook
 
-**Estado:** fundación de código en desarrollo; pendiente de instalación, pruebas y compilación.  
-**Rama:** `rebuild/angular-nestjs-cloud-first`
+**Estado:** fundación Angular + NestJS y primera iteración UX; build, pruebas y despliegue todavía pendientes.  
+**Rama base de reconstrucción:** rebuild/angular-nestjs-cloud-first  
+**Rama de endurecimiento UX/hosting:** feature/web-ux-cpanel-hardening-2026-12-22-2
 
-Este workspace mantiene la reconstrucción institucional separada del sitio Next.js histórico que permanece en la raíz del repositorio.
+La carpeta rebuild mantiene la reconstrucción institucional separada del legado Next.js en la raíz y de la rama main.
 
 ## Aplicaciones
-- `apps/web`: frontend público Angular.
-- `apps/api`: backend NestJS con arquitectura hexagonal.
 
-## Arquitectura base
-- Angular + TypeScript.
-- NestJS + TypeScript.
-- Arquitectura hexagonal (Ports and Adapters).
-- PostgreSQL como persistencia objetivo; sin conexión activa ni ORM seleccionado.
-- GitHub como fuente de verdad.
-- Canva como referencia visual y editorial.
+- apps/web: frontend público Angular.
+- apps/api: backend NestJS con arquitectura hexagonal.
 
-## Alcance de esta primera entrega
-Incluye navegación, Home, páginas editoriales iniciales, configuración base del frontend, módulo de salud de API y documentación técnica. Los formularios son solo contenido y recorrido visual; no guardan ni envían datos.
+## Arquitectura prevista
 
-## Fases
-1. Construcción de código fuente en GitHub.
-2. Revisión de páginas, contratos, datos, seguridad y configuración.
-3. Instalación reproducible, pruebas y compilación en CI/cloud.
-4. Staging y QA.
-5. Publicación controlada con rollback.
+- Angular + TypeScript para el sitio público.
+- Frontend compilado en CI y servido como archivos estáticos desde un document root aislado de cPanel/Apache/LiteSpeed.
+- NestJS para API privada/pública cuando exista un runtime compatible y capacidad de hosting verificada.
+- PostgreSQL como persistencia objetivo, sujeto a proveedor, versión, conectividad y límites reales.
+- GitHub como fuente de verdad del código.
 
-No declarar compilación, ejecución o despliegue verificados hasta obtener evidencia.
+## Estado de los formularios
+
+Los formularios siguen siendo vistas previas deshabilitadas. No almacenar ni enviar información hasta que existan API, validación, protección antispam, almacenamiento seguro, política de privacidad y pruebas.
+
+## Construcción y publicación
+
+No ejecutar builds en cPanel. El historial del hosting registró agotamiento de memoria LVE durante builds Next/Turbopack. El despliegue Angular está documentado en docs/CPANEL-STATIC-ANGULAR-DEPLOYMENT.md.
+
+No se encontró package-lock.json en la rama auditada. La instalación reproducible y la compilación quedan bloqueadas hasta generar y versionar el lockfile y ejecutar el gate de build en CI.
+
+No modificar producción, DNS, cPanel, WordPress/Divi, correo o bases sin autorización explícita.
