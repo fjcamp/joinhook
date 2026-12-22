@@ -14,12 +14,15 @@
     "check:api": "tsc --project apps/api/tsconfig.build.json --noEmit",
     "test:web": "ng test joinhook-web --watch=false",
     "test:api": "vitest run --config vitest.api.config.ts",
-    "test": "npm run test:web && npm run test:api",
+    "test": "npm run test:unit && npm run test:e2e",
     "verify:static": "node scripts/verify-static-output.mjs dist/web/browser",
     "package:cpanel:staging": "node scripts/prepare-cpanel-staging.mjs dist/web/browser dist/cpanel-staging",
-    "verify:build": "npm run test && npm run build:web && npm run check:api && npm run build:api && npm run verify:static",
+    "verify:build": "npm test && npm run build:web && npm run check:api && npm run build:api && npm run verify:static",
     "preview:cloudflare": "npm run build:web && wrangler preview",
-    "deploy:cloudflare": "npm run build:web && wrangler deploy"
+    "deploy:cloudflare": "npm run build:web && wrangler deploy",
+    "test:unit": "npm run test:web && npm run test:api",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
   },
   "dependencies": {
     "@angular/common": "22.3.4",
@@ -44,6 +47,7 @@
     "jsdom": "31.3.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "wrangler": "4.176.0"
+    "wrangler": "4.176.0",
+    "@playwright/test": "1.66.1"
   }
 }
