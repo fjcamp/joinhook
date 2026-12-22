@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: joinhook-web-ci-${{ github.ref }}
+  group: joinhook-web-ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
