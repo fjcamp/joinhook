@@ -74,16 +74,16 @@ DirectoryIndex index.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 
-  <FilesMatch "^index\\.html$">
+  <FilesMatch "^index\.html$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </FilesMatch>
 
   # Angular production bundles use outputHashing=all.
-  <FilesMatch "\\.(?:css|js|mjs)$">
+  <FilesMatch "\.(?:css|js|mjs)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  <FilesMatch "\\.(?:avif|gif|ico|jpe?g|otf|png|svg|webp|woff2?)$">
+  <FilesMatch "\.(?:avif|gif|ico|jpe?g|otf|png|svg|webp|woff2?)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
