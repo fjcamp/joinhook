@@ -1,32 +1,47 @@
 # Nueva web JoinHook
 
-**Estado:** fundación Angular + NestJS y primera iteración UX; build, pruebas y despliegue todavía pendientes.  
-**Rama base de reconstrucción:** rebuild/angular-nestjs-cloud-first  
-**Rama de endurecimiento UX/hosting:** feature/web-ux-cpanel-hardening-2026-12-22-2
+**Estado:** reconstrucción Angular + NestJS; primeras pruebas, empaquetado y previews en preparación. Build y despliegue todavía pendientes.  
+**Rama base:** rebuild/angular-nestjs-cloud-first  
+**Rama de mejora:** feature/web-ux-cpanel-hardening-2026-12-22-2  
+**PR #51:** https://github.com/fjcamp/joinhook/pull/51
 
-La carpeta rebuild mantiene la reconstrucción institucional separada del legado Next.js en la raíz y de la rama main.
+La carpeta rebuild mantiene la reconstrucción institucional separada del legado Next.js de la raíz y de la rama main.
 
-## Aplicaciones
+## Tecnología fijada
 
-- apps/web: frontend público Angular.
-- apps/api: backend NestJS con arquitectura hexagonal.
+- Angular framework 22.3.4.
+- Angular CLI / build 22.3.2.
+- TypeScript 6.0.3 (Angular 22 requiere >=6.0 y <6.1).
+- Node 26 LTS para desarrollo y CI; Node 24.15+ como alternativa compatible.
+- NestJS 12.7.3, arquitectura hexagonal y CommonJS para posible Passenger.
+- Vitest 5.1.2 + jsdom 31.3.0.
+- Wrangler 4.176.0 para Cloudflare Worker Previews.
+- PostgreSQL continúa como destino potencial sin conexión validada.
 
-## Arquitectura prevista
+## Primer inicio en Windows
 
-- Angular + TypeScript para el sitio público.
-- Frontend compilado en CI y servido como archivos estáticos desde un document root aislado de cPanel/Apache/LiteSpeed.
-- NestJS para API privada/pública cuando exista un runtime compatible y capacidad de hosting verificada.
-- PostgreSQL como persistencia objetivo, sujeto a proveedor, versión, conectividad y límites reales.
-- GitHub como fuente de verdad del código.
+Lee docs/LOCAL-DEVELOPMENT-WINDOWS.md. Requiere Visual Studio Code, Node 26 LTS y Git for Windows.
 
-## Estado de los formularios
+Una vez clonado el repositorio y dentro de esta carpeta:
+1. Primera instalación: npm install (genera package-lock.json).
+2. Versionar y subir package-lock.json a esta rama.
+3. Instalaciones siguientes: npm ci.
+4. Ejecutar npm test y npm run build:web.
+5. Ejecutar npm run dev:web y abrir http://localhost:4200.
 
-Los formularios siguen siendo vistas previas deshabilitadas. No almacenar ni enviar información hasta que existan API, validación, protección antispam, almacenamiento seguro, política de privacidad y pruebas.
+## Pruebas y publicación
 
-## Construcción y publicación
+- docs/TESTING-AND-CI.md describe las pruebas y los gates.
+- docs/CLOUD-WORKER-PREVIEW.md describe el entorno cloud aislado.
+- docs/CPANEL-STATIC-ANGULAR-DEPLOYMENT.md y docs/CPANEL-ZIP-VERIFICATION-AND-EXTRACTION.md describen el paquete ZIP y su extracción.
+- El workflow .github/workflows/joinhook-web-ci.yml genera el artefacto de staging, checksum SHA-256 y atestación cuando el lockfile, tests, audit y builds pasan.
 
-No ejecutar builds en cPanel. El historial del hosting registró agotamiento de memoria LVE durante builds Next/Turbopack. El despliegue Angular está documentado en docs/CPANEL-STATIC-ANGULAR-DEPLOYMENT.md.
+## Hosting
 
-No se encontró package-lock.json en la rama auditada. La instalación reproducible y la compilación quedan bloqueadas hasta generar y versionar el lockfile y ejecutar el gate de build en CI.
+El frontend se compila en CI y se sirve como archivos estáticos desde un document root separado en cPanel. NestJS no se necesita para representar las páginas y solo se desplegará si el hosting supera la verificación de runtime, Passenger, recursos, conectividad y base de datos.
 
-No modificar producción, DNS, cPanel, WordPress/Divi, correo o bases sin autorización explícita.
+## Formularios y límites
+
+Los formularios permanecen deshabilitados. No hay CRM, persistencia, ni receptor de consultas conectado. No insertar secretos, .env, credenciales, datos personales ni documentos privados en el repositorio público.
+
+No modificar producción, DNS, cPanel, WordPress/Divi, correo o bases de datos sin autorización expresa.
