@@ -23,7 +23,7 @@ La ausencia de un fallo detectado no demuestra que una función completa esté c
 | Security | Dependencias vulnerables | npm audit |
 | Deployment package | ZIP staging, contenido, SHA-256 y procedencia | ZIP + sha256sum + GitHub attestations |
 | Browser QA | Rutas, CSS, JS, responsive, teclado y formularios | navegador real, manual |
-| E2E futuro | Recorridos completos y regresiones | Playwright, cuando el entorno esté listo |
+| E2E | Home, navegación, carrusel móvil y formulario deshabilitado | Playwright 1.66.1 + Chromium |
 
 ## 3. Pruebas presentes en esta rama
 
@@ -41,6 +41,7 @@ Desde rebuild/:
 
 ~~~powershell
 npm ci
+npx playwright install chromium
 npm test
 npm run build:web
 npm run check:api
