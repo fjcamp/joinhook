@@ -103,7 +103,7 @@ Criterios mínimos para la siguiente fase:
 
 ### E2E
 
-Playwright no se incorpora todavía para evitar expandir dependencias antes del primer build estable. Siguiente hito: añadir E2E de Home, navegación, rutas profundas, 404, menú responsive y formulario deshabilitado.
+Playwright 1.66.1 cubre Home, tres recorridos, navegación a detalle, scroll en móvil, menú responsive y estado deshabilitado del formulario. En CI se instala solo Chromium para controlar tiempo y tamaño. El informe HTML, capturas y trazas se guardan como artefacto durante siete días cuando se ejecuta el workflow.
 
 ## 7. Seguridad de cadena de suministro
 
