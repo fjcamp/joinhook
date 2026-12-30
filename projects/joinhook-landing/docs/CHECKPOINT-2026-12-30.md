@@ -5,6 +5,9 @@ Branch: feature/joinhook-landing-nextjs
 Project path: projects/joinhook-landing
 State: IMPLEMENTED / verification pending
 
+## Latest implementation commit
+`dddbffec0334909a2f29f43dcdd91613bd423830` (workflow CI added; no workflow run was returned by GitHub for this commit at inspection time).
+
 ## Implemented
 - Project package and Next.js static-export configuration.
 - Root layout and SEO metadata.
@@ -14,7 +17,7 @@ State: IMPLEMENTED / verification pending
 - Architecture, content guardrails and deployment notes.
 
 ## Pending / blockers
-- The gallery uses CSS visual placeholders, not final photographs.
+- The gallery currently uses CSS visual placeholders, not final photographs. Final image files and upload to the repository are still required.
 - Contact mailto address requires verification.
 - No real intake form or API integration yet.
 - Dependency installation, typecheck and production build have not been run.
