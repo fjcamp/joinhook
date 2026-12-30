@@ -1,0 +1,30 @@
+name: JoinHook Landing CI
+
+on:
+  push:
+    branches:
+      - feature/joinhook-landing-nextjs
+    paths:
+      - "projects/joinhook-landing/**"
+      - ".github/workflows/joinhook-landing-ci.yml"
+  pull_request:
+    paths:
+      - "projects/joinhook-landing/**"
+      - ".github/workflows/joinhook-landing-ci.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/joinhook-landing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.20.2"
+          cache: npm
+          cache-dependency-path: projects/joinhook-landing/package-lock.json
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
